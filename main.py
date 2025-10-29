@@ -4,6 +4,7 @@ from discord.ext import tasks
 import datetime
 import os
 import random
+from keep_alive import keep_alive  # 24時間稼働用のコードをインポート
 
 # --- ReplitのSecretsから情報を読み込み ---
 BOT_TOKEN = os.environ['DISCORD_BOT_TOKEN']
@@ -368,4 +369,5 @@ async def image_command(interaction: discord.Interaction):
 
 # --- ボットの起動 ---
 
+keep_alive()  # Webサーバーを起動
 bot.run(BOT_TOKEN)
