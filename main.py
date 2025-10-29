@@ -5,7 +5,6 @@ import datetime
 import os
 import random
 
-
 # --- ReplitのSecretsから情報を読み込み ---
 BOT_TOKEN = os.environ['DISCORD_BOT_TOKEN']
 TARGET_CHANNEL_ID = int(os.environ['TARGET_CHANNEL_ID'])
@@ -319,7 +318,7 @@ async def on_message(message):
         jst = datetime.timezone(datetime.timedelta(hours=9))
         now = datetime.datetime.now(jst)
         schedule = get_current_schedule(now)
-        reply = f"いまは{now.hour}時{now.minute}分だよ。片岡鶴太郎はまだ{schedule}だよ。"
+        reply = f"いまは{now.hour}時{now.minute}分だよ。片岡鶴太郎はもう{schedule}だよ。"
         await message.channel.send(reply)
         return
 
@@ -351,7 +350,7 @@ async def time_command(interaction: discord.Interaction):
     jst = datetime.timezone(datetime.timedelta(hours=9))
     now = datetime.datetime.now(jst)
     schedule = get_current_schedule(now)
-    reply = f"いまは{now.hour}時{now.minute}分だよ。片岡鶴太郎はまだ{schedule}だよ。"
+    reply = f"いまは{now.hour}時{now.minute}分だよ。片岡鶴太郎はもう{schedule}だよ。"
     await interaction.response.send_message(reply)
 
 
