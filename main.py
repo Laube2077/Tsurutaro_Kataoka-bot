@@ -4,7 +4,7 @@ from discord.ext import tasks
 import datetime
 import os
 import random
-from keep_alive import keep_alive  # 24時間稼働用のコードをインポート
+
 
 # --- ReplitのSecretsから情報を読み込み ---
 BOT_TOKEN = os.environ['DISCORD_BOT_TOKEN']
@@ -264,7 +264,7 @@ async def specific_time_notice():
         message = f"もう8時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
     elif hour == 8 and minute == 30:
         message = f"もう8時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 16 and minute == 2:
+    elif hour == 18 and minute == 0:
         message = f"もう18時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
     elif hour == 19 and minute == 0:
         message = f"もう19時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
@@ -303,6 +303,11 @@ async def on_member_join(member):
 @bot.event
 async def on_message(message):
     if message.author == bot.user:
+        return
+
+    # (★★★ここが変更点★★★)
+    # 指定されたチャンネル以外からのメッセージは、ここで処理を終了させる
+    if message.channel.id != TARGET_CHANNEL_ID:
         return
 
     # スラッシュコマンドは無視
@@ -363,5 +368,5 @@ async def image_command(interaction: discord.Interaction):
 
 
 # --- ボットの起動 ---
-keep_alive()  # Webサーバーを起動
+
 bot.run(BOT_TOKEN)
