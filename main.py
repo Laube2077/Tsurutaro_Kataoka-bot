@@ -241,6 +241,41 @@ def get_current_schedule(now):
         return "寝てる時間"
 
 
+# --- 定時通知タスク（1分ごとにチェック） ---
+@tasks.loop(minutes=1)
+async def specific_time_notice():
+    jst = datetime.timezone(datetime.timedelta(hours=9))
+    now = datetime.datetime.now(jst)
+    hour = now.hour
+    minute = now.minute
+
+    message = ""  # 送信するメッセージを初期化
+
+    # 指定された時刻になったかチェック
+    if hour == 23 and minute == 0:
+        message = f"もう23時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 1 and minute == 0:
+        message = f"もう1時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 5 and minute == 0:
+        message = f"もう5時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 5 and minute == 30:
+        message = f"もう5時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 8 and minute == 0:
+        message = f"もう8時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 8 and minute == 30:
+        message = f"もう8時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 18 and minute == 0:
+        message = f"もう18時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+    elif hour == 19 and minute == 0:
+        message = f"もう19時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
+
+    # メッセージがあれば送信
+    if message:
+        channel = bot.get_channel(TARGET_CHANNEL_ID)
+        if channel:
+            await channel.send(message)
+
+
 # --- ボット起動時の処理 ---
 @bot.event
 async def on_ready():
@@ -325,41 +360,6 @@ async def image_command(interaction: discord.Interaction):
     except FileNotFoundError:
         await interaction.response.send_message(
             "エラー: 画像ファイル `day.jpeg` が見つかりません。", ephemeral=True)
-
-
-# --- 定時通知タスク（1分ごとにチェック） ---
-@tasks.loop(minutes=1)
-async def specific_time_notice():
-    jst = datetime.timezone(datetime.timedelta(hours=9))
-    now = datetime.datetime.now(jst)
-    hour = now.hour
-    minute = now.minute
-
-    message = ""  # 送信するメッセージを初期化
-
-    # 指定された時刻になったかチェック
-    if hour == 23 and minute == 0:
-        message = f"もう23時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 1 and minute == 0:
-        message = f"もう0時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 5 and minute == 0:
-        message = f"もう5時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 5 and minute == 30:
-        message = f"もう5時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 8 and minute == 0:
-        message = f"もう8時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 8 and minute == 30:
-        message = f"もう8時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 18 and minute == 0:
-        message = f"もう18時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 19 and minute == 0:
-        message = f"もう19時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-
-    # メッセージがあれば送信
-    if message:
-        channel = bot.get_channel(TARGET_CHANNEL_ID)
-        if channel:
-            await channel.send(message)
 
 
 # --- ボットの起動 ---
