@@ -264,7 +264,7 @@ async def specific_time_notice():
         message = f"もう8時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
     elif hour == 8 and minute == 30:
         message = f"もう8時半だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
-    elif hour == 18 and minute == 0:
+    elif hour == 16 and minute == 2:
         message = f"もう18時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
     elif hour == 19 and minute == 0:
         message = f"もう19時だよ。片岡鶴太郎は{get_current_schedule(now)}だよ。"
