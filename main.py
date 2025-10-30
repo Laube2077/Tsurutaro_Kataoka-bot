@@ -6,6 +6,7 @@ import os
 import random
 from flask import Flask
 from threading import Thread
+import time  # ← この行を追加
 
 # --- Webサーバー（生存確認）機能 ---
 app = Flask('')
@@ -390,4 +391,6 @@ async def image_command(interaction: discord.Interaction):
 # --- ボットの起動 ---
 
 keep_alive()  # Webサーバーを起動
+
+time.sleep(5) # ← この行を追加
 bot.run(BOT_TOKEN)
