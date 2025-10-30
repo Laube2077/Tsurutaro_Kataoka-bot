@@ -4,9 +4,29 @@ from discord.ext import tasks
 import datetime
 import os
 import random
-from keep_alive import keep_alive  # 24時間稼働用のコードをインポート
+from flask import Flask
+from threading import Thread
 
-# --- ReplitのSecretsから情報を読み込み ---
+# --- Webサーバー（生存確認）機能 ---
+app = Flask('')
+
+
+@app.route('/')
+def home():
+    return "Tsurutaro bot is alive."
+
+
+def run():
+    port = int(os.environ.get('PORT', 8080))
+    app.run(host='0.0.0.0', port=port)
+
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
+
+
+# --- Replit/RenderのSecretsから情報を読み込み ---
 BOT_TOKEN = os.environ['DISCORD_BOT_TOKEN']
 TARGET_CHANNEL_ID = int(os.environ['TARGET_CHANNEL_ID'])
 GUILD_ID = int(os.environ['GUILD_ID'])
@@ -14,7 +34,7 @@ GUILD_ID = int(os.environ['GUILD_ID'])
 # --- ボットの基本設定 ---
 intents = discord.Intents.default()
 intents.message_content = True
-intents.members = True  # サーバー参加イベントを取得するために必要
+intents.members = True
 bot = discord.Client(intents=intents)
 tree = discord.app_commands.CommandTree(bot)
 
